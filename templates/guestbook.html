@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>guestbook</title>
+</head>
+<body>
+    <h2>guestbook</h2>
+    <form action="/clear" method="post">
+        <button type="submit">
+            clear
+        </button>
+    </form>
+    <ul>
+        {% for entry in session.guestbook %} <li>
+            {{ entry.name}} signed at {{entry.time}}
+        </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
